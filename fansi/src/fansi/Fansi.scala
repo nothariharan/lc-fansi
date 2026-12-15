@@ -53,14 +53,8 @@ class Str private(private val chars: Array[Char], private val colors: Array[Str.
     *              you want to use to split it.
     */
   def splitAt(index: Int) = (
-    new Str(
-      util.Arrays.copyOfRange(chars, 0, index),
-      util.Arrays.copyOfRange(colors, 0, index)
-    ),
-    new Str(
-      util.Arrays.copyOfRange(chars, index, length),
-      util.Arrays.copyOfRange(colors, index, length)
-    )
+    substring(0, index),
+    substring(index + 1, length)
   )
 
   /**
